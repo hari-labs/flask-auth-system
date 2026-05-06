@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doraemon Login</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background: linear-gradient(to right, #74ebd5, #ACB6E5);
+        }
+
+        .login-container{
+            background:white;
+            padding:30px;
+            width:350px;
+            border-radius:15px;
+            box-shadow:0 4px 15px rgba(0,0,0,0.2);
+            text-align:center;
+        }
+
+        .login-container img{
+            width:100px;
+            margin-bottom:15px;
+        }
+
+        .login-container h2{
+            margin-bottom:20px;
+            color:#333;
+        }
+
+        .input-group{
+            margin-bottom:15px;
+            text-align:left;
+        }
+
+        .input-group label{
+            display:block;
+            margin-bottom:5px;
+            color:#555;
+        }
+
+        .input-group input{
+            width:100%;
+            padding:10px;
+            border:1px solid #ccc;
+            border-radius:8px;
+        }
+
+        button{
+            width:100%;
+            padding:10px;
+            border:none;
+            background:#4A90E2;
+            color:white;
+            border-radius:8px;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        button:hover{
+            background:#357ABD;
+        }
+
+        .message{
+            margin-top:15px;
+            color:red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <!-- Doraemon Image -->
+        <img src="https://upload.wikimedia.org/wikipedia/en/0/05/Doraemon_character.png" alt="Doraemon">
+
+        <h2>Login</h2>
+
+        <form id="loginForm">
+
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="email" required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password" required>
+            </div>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p class="message" id="message"></p>
+
+    </div>
+
+    <script>
+
+        const form = document.getElementById("loginForm");
+
+        form.addEventListener("submit", async (e) => {
+
+            e.preventDefault();
+
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+
+            const response = await fetch("http://127.0.0.1:5000/login", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    email,
+                    password
+                })
+
+            });
+
+            const data = await response.json();
+
+            document.getElementById("message").innerText = data.message || data.error;
+
+        });
+
+    </script>
+
+</body>
+</html>

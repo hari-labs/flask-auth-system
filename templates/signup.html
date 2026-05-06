@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Signup</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background: linear-gradient(to right, #89f7fe, #66a6ff);
+        }
+
+        .container{
+            background:white;
+            padding:30px;
+            width:350px;
+            border-radius:15px;
+            box-shadow:0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin-bottom:15px;
+            border:1px solid #ccc;
+            border-radius:8px;
+        }
+
+        button{
+            width:100%;
+            padding:10px;
+            border:none;
+            border-radius:8px;
+            background:#4A90E2;
+            color:white;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        button:hover{
+            background:#357ABD;
+        }
+
+        p{
+            margin-top:15px;
+            text-align:center;
+            color:red;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Signup</h2>
+
+        <form id="signupForm">
+
+            <input type="text" id="name" placeholder="Enter name" required>
+
+            <input type="email" id="email" placeholder="Enter email" required>
+
+            <input type="password" id="password" placeholder="Enter password" required>
+
+            <input type="text" id="role" placeholder="Enter role">
+
+            <button type="submit">Signup</button>
+
+        </form>
+
+        <p id="message"></p>
+
+    </div>
+
+<script>
+
+    const form = document.getElementById("signupForm");
+
+    form.addEventListener("submit", async (e) => {
+
+        e.preventDefault();
+
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+        const role = document.getElementById("role").value;
+
+        const response = await fetch("http://127.0.0.1:5000/signup", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                name,
+                email,
+                password,
+                role
+            })
+
+        });
+
+        const data = await response.json();
+
+        document.getElementById("message").innerText =
+            data.message || data.error;
+
+    });
+
+</script>
+
+</body>
+</html>
